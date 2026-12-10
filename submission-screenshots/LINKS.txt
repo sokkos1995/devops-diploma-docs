@@ -1,0 +1,3 @@
+Terraform plan (PR #1): https://github.com/sokkos1995/devops-diploma-infra/actions/runs/48508080323
+Terraform apply (main merge): https://github.com/sokkos1995/devops-diploma-infra/actions/runs/48508449500
+App tag deploy v1.0.0: https://github.com/sokkos1995/devops-dimploma-app/actions/runs/48507202699

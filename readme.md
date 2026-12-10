@@ -1,0 +1,58 @@
+# Материалы для сдачи диплома
+
+Стенд поднят 2026-12-10 после пересоздания Managed Kubernetes через Terraform.
+
+## Репозитории
+
+| Назначение | URL |
+|---|---|
+| Terraform + Ansible + мониторинг | https://github.com/sokkos1995/devops-diploma-infra |
+| Тестовое приложение + Dockerfile + k8s + CI/CD | https://github.com/sokkos1995/devops-dimploma-app |
+
+## Облако и Kubernetes
+
+- Каталог / папка: `b1g51e8snmd071om17j0` / `b1gkfhvrdn8er82j6v3s`
+- Кластер: Managed Kubernetes `diploma`, региональный мастер, preemptible worker
+- Container Registry: `diploma` (`crp1ga1cgkv6mfhh652q`)
+- State bucket: `diploma-tfstate-b1gkfhvrdn8er82j6v3s`
+- Проверка кластера: `diploma-infra/ansible/playbook.yml`
+
+## Docker image
+
+`cr.yandex/crp1ga1cgkv6mfhh652q/home:v1.0.0` (также тег `latest`)
+
+## Live URLs (HTTP :80)
+
+| Сервис | URL | Доступ |
+|---|---|---|
+| Приложение | http://89.169.137.205/ | открыто |
+| Grafana | http://89.169.137.205/grafana | `admin` / `diploma-admin` |
+
+Проверено из ВМ в той же VPC: `/health` → `{"status":"ok"}`, app `200`, grafana login `200`.
+
+> С этой локальной сети возможен TLS/HTTP timeout до публичных IP ЯО; для демонстрации открывать URL из обычного интернета / другой сети.
+
+## CI/CD
+
+- Infra Terraform pipeline: `.github/workflows/terraform.yml`  
+  PR → `terraform plan`, push в `main` → `terraform apply`  
+  Скриншоты: вкладка Actions репозитория `devops-diploma-infra` (и PR `chore/diploma-finish`).
+- App CI/CD: `.github/workflows/app.yml`  
+  push в `main` → pytest + build/push; тег `v*` → push с version label + deploy в Kubernetes.
+- UI CI: https://github.com/sokkos1995/devops-diploma-infra/actions и https://github.com/sokkos1995/devops-dimploma-app/actions
+
+## Как поднять стенд с нуля
+
+См. [diploma-infra/README.md](diploma-infra/README.md): bootstrap → infra apply → `k8s/install-cluster.sh` → деплой приложения (тег `v*` или `kubectl apply`).
+
+## Примечание по jump-VM
+
+Из-за нестабильного TLS с локальной машины к API Kubernetes установка мониторинга и деплой приложения выполнялись через временную ВМ в VPC (serial console). Конфиги и CI для штатного пути сохранены в репозиториях.
+
+## Скриншоты / ссылки CI
+
+- Terraform plan (PR): https://github.com/sokkos1995/devops-diploma-infra/actions/runs/48508080323
+- Terraform apply (main): https://github.com/sokkos1995/devops-diploma-infra/actions/runs/48508449500
+- App tag deploy `v1.0.0`: https://github.com/sokkos1995/devops-dimploma-app/actions/runs/48507202699
+- Локальные PNG: [`submission-screenshots/`](submission-screenshots/)
+
