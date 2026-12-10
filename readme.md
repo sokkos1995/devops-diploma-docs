@@ -25,12 +25,14 @@
 
 | Сервис | URL | Доступ |
 |---|---|---|
-| Приложение | http://89.169.137.205/ | открыто |
-| Grafana | http://89.169.137.205/grafana | `admin` / `diploma-admin` |
+| Приложение | http://netology-diploma-sokkos.ru/ | открыто |
+| Grafana | http://netology-diploma-sokkos.ru/grafana | `admin` / `diploma-admin` |
 
-Проверено из ВМ в той же VPC: `/health` → `{"status":"ok"}`, app `200`, grafana login `200`.
+FQDN через Yandex Cloud DNS (зона `netology-diploma-sokkos.ru.`, A на apex → статический IP ingress). Проверка резолва: `dig @ns1.yandexcloud.net netology-diploma-sokkos.ru A`.
 
-> С этой локальной сети возможен TLS/HTTP timeout до публичных IP ЯО; для демонстрации открывать URL из обычного интернета / другой сети.
+Проверено: `/health` → `{"status":"ok"}`, app `200`, grafana login `200`.
+
+> С этой локальной сети возможен TLS/HTTP timeout до публичных IP ЯО; для демонстрации открывать URL из обычного интернета / другой сети. Обычные резолверы не делегируют зону на NS Яндекса без делегирования у регистратора — для демо используйте dig на `ns1.yandexcloud.net`.
 
 ## CI/CD
 
