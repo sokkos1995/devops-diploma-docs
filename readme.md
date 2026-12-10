@@ -25,14 +25,15 @@
 
 | Сервис | URL | Доступ |
 |---|---|---|
-| Приложение | http://diploma.netology-kdsoko.com/ | открыто |
-| Grafana | http://diploma.netology-kdsoko.com/grafana | `admin` / `diploma-admin` |
+| Приложение | http://153.51.184.213/ | открыто (по IP) |
+| Приложение (DNS) | http://diploma.netology-kdsoko.com/ | после делегирования NS |
+| Grafana | http://153.51.184.213/grafana | `admin` / `diploma-admin` |
 
-FQDN через Yandex Cloud DNS (зона `netology-kdsoko.com.`, A `diploma` → статический IP ingress).
+A-запись в Cloud DNS: `diploma.netology-kdsoko.com` → `153.51.184.213` (зона `hw03-zone` / `netology-kdsoko.com.`).
 
-Проверено: `/health` → `{"status":"ok"}`, app `200`, grafana login `200`.
+Чтобы FQDN открывался в браузере, у регистратора домена `netology-kdsoko.com` NS должны быть `ns1.yandexcloud.net` и `ns2.yandexcloud.net`. Без делегирования публичный DNS отвечает NXDOMAIN — остаётся доступ по IP.
 
-> С этой локальной сети возможен TLS/HTTP timeout до публичных IP ЯО; для демонстрации открывать URL из обычного интернета / другой сети.
+> С этой локальной сети возможен TLS/HTTP timeout до публичных IP ЯО; для демонстрации открывать URL из обычного интернета / другой сети (телефон через LTE и т.п.).
 
 ## CI/CD
 
